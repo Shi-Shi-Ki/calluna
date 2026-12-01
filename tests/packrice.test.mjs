@@ -5,7 +5,7 @@ import { describe, test, expect } from 'vitest';
 import { loadCases } from './helpers/cases.mjs';
 
 const require = createRequire(import.meta.url);
-const { buildReservationPlan, buildFloorChoices, reservationSheetTitle, resolveEntryRedirect } = require('../src/packrice.js');
+const { buildReservationPlan, buildFloorChoices, reservationSheetTitle, resolveEntryRedirect, selectFilesToTrash } = require('../src/packrice.js');
 
 const cases = loadCases('9-packed-rice-reservation');
 
@@ -13,6 +13,12 @@ describe('#9 パックライスの予約一覧', () => {
   test.each(cases)('$name', ({ input, expected }) => {
     if (input.fn === 'title') {
       expect(reservationSheetTitle(input.today)).toBe(expected.title);
+      return;
+    }
+    if (input.fn === 'retention') {
+      const result = selectFilesToTrash(input.files);
+      expect(result.ok).toBe(true);
+      expect(result.trash).toEqual(expected.trash);
       return;
     }
     if (input.fn === 'entry') {

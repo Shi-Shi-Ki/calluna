@@ -43,6 +43,15 @@ function resolveEntryRedirect(formUrl) {
   throw new Error('未実装: resolveEntryRedirect');
 }
 
+/**
+ * 日付付きファイルのうち、ゴミ箱に移すものを決める（日付の新しい順に5つを残す）。
+ * @param {Array<{id: string, name: string}>} files
+ * @return {{ok: true, trash: string[]} | {ok: false, code: string, message: string}}
+ */
+function selectFilesToTrash(files) {
+  throw new Error('未実装: selectFilesToTrash');
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { buildReservationPlan: buildReservationPlan, buildFloorChoices: buildFloorChoices, reservationSheetTitle: reservationSheetTitle, resolveEntryRedirect: resolveEntryRedirect };
+  module.exports = { buildReservationPlan: buildReservationPlan, buildFloorChoices: buildFloorChoices, reservationSheetTitle: reservationSheetTitle, resolveEntryRedirect: resolveEntryRedirect, selectFilesToTrash: selectFilesToTrash };
 }
